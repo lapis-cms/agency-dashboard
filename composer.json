@@ -1,0 +1,60 @@
+{
+    "name": "lapis/agency-dashboard",
+    "description": "Multi-site monitoring dashboard for Lapis CMS agencies (uptime, versions, backups, doctor)",
+    "type": "library",
+    "keywords": [
+        "lapis",
+        "lapis-plugin",
+        "cms"
+    ],
+    "homepage": "https://lapis-cms.dev",
+    "license": "MIT",
+    "support": {
+        "issues": "https://github.com/lapis-cms/agency-dashboard/issues",
+        "source": "https://github.com/lapis-cms/agency-dashboard",
+        "docs": "https://lapis-cms.dev/docs/plugins"
+    },
+    "require": {
+        "php": "^8.5",
+        "lapis/cms": "^1.1"
+    },
+    "require-dev": {
+        "pestphp/pest": "^5.3",
+        "carthage-software/mago": "^1.62"
+    },
+    "autoload": {
+        "psr-4": {
+            "Lapis\\AgencyDashboard\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Lapis\\AgencyDashboard\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "format": "mago fmt",
+        "lint": "mago lint",
+        "analyze": "mago analyze",
+        "check": [
+            "mago fmt --check",
+            "@lint",
+            "@analyze",
+            "@test"
+        ]
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        },
+        "policy": {
+            "advisories": {
+                "ignore-id": [
+                    "PKSA-255c-td5d-vgjc"
+                ]
+            }
+        }
+    },
+    "minimum-stability": "stable"
+}
