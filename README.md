@@ -74,3 +74,10 @@ AGENCY_ALERT_WEBHOOK=https://hooks.example.com/agency-alerts
 
 - **Editor panel**: Signed-in admins can open **More → Agency Dashboard** to view all sites, trigger checks, add sites, or remove sites. All `/_lapis/api/agency/*` endpoints require admin (`settings`) permissions and `X-Lapis-Token` CSRF headers on writes.
 - **View component**: Render the status overview on any internal page with `<x-agency-dashboard />`.
+
+## MCP Tools (Lapis CMS 1.3+)
+
+When Lapis CMS's Model Context Protocol server (`./lapis mcp` or `POST /_lapis/mcp`) is enabled, this plugin registers two admin-only (`settings` ability) tools:
+
+- **`agency_sites_list`** *(read-only, idempotent)*: lists all monitored sites with status, uptime %, latency, Lapis/PHP versions, backup freshness, doctor issue counts, and summary totals (`total`, `healthy`, `degraded`, `down`, `unknown`). Stored `api_key` values are never exposed.
+- **`agency_site_check`** *(write, idempotent)*: triggers an immediate `/up` health check for one site (optional `slug` argument) or all monitored sites when `slug` is omitted.
