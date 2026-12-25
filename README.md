@@ -1,6 +1,8 @@
 # Lapis Agency Dashboard
 
-Multi-site monitoring dashboard for agencies managing multiple **Lapis CMS** client sites. Polls each client site's built-in `/up` health endpoint, tracks rolling uptime and latency, surfaces Lapis/PHP versions, backup freshness, and doctor warnings, and alerts only on state transitions (`ok`/`warn` → `down` and recovery).
+Monitor your clients’ Lapis CMS sites from one dashboard. It checks each site's `/up` endpoint and shows uptime, response times, Lapis and PHP versions, the age of the latest backup and warnings from `doctor`.
+
+The dashboard sends alerts when a site goes from `ok` or `warn` to `down` and when it recovers.
 
 ## Installation
 
